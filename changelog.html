@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog - YarnAudio</title>
+<meta name="description" content="YarnAudio Changelog.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="wrap">
+  <h1><a class="home" href="index.html">YarnAudio</a></h1>
+  <nav aria-label="Project links">
+    <a href="index.html">Downloads</a>
+    <a href="changelog.html" aria-current="page">Changelog</a>
+    <a href="user-guide.html">User guide</a>
+    <a href="https://gitlab.com/yaudio1/yaudio">Source</a>
+    <a href="https://github.com/YarnAudio/YarnAudio-Releases/releases">All releases</a>
+  </nav>
+</header>
+<main class="wrap doc">
+<h1 id="changelog">Changelog<a class="anchor" href="#changelog" aria-label="Link to this section">#</a></h1>
+<p>All notable changes to YarnAudio are recorded in this file.</p>
+<p>The format is based on <a href="https://keepachangelog.com/en/1.1.0/">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html">Semantic Versioning</a>.</p>
+<h2 id="unreleased">[Unreleased]<a class="anchor" href="#unreleased" aria-label="Link to this section">#</a></h2>
+<h3 id="added">Added<a class="anchor" href="#added" aria-label="Link to this section">#</a></h3>
+<ul><li>Video reference: <strong>View &gt; Video Reference</strong> (V) plays a video attached to an event's notes in step with the timeline, without sound. A start time per event sets which point of the video lines up with the start of the timeline. The editor now needs Qt 6.8 or newer with the Qt Multimedia module.</li><li><strong>Trim and Compress…</strong> on a note video writes a shorter, smaller copy without sound and uses it in place of the original.</li></ul>
+<h3 id="changed">Changed<a class="anchor" href="#changed" aria-label="Link to this section">#</a></h3>
+<ul><li>Saving moves note images and videos that no event uses out of the project (to the system's temporary folder) instead of leaving them until the project is next opened.</li></ul>
+<h3 id="added-1">Added<a class="anchor" href="#added-1" aria-label="Link to this section">#</a></h3>
+<ul><li>Virtual instances: an instance whose event has only in-place, short-memory effects (no bus sends, sidechain sources, transceivers, meters, delays or reverbs) skips mixing while its estimated output gain is below -80 dB, but its timeline, clips, voices, callbacks and nested instances keep advancing. <code>Stats::virtualized</code> counts them.</li><li>Instance cap: <code>Playback::setMaxRealInstances</code> limits how many root instances render at once (0, the default, is unlimited); the quietest spatial ones fade out and run virtually. The Godot integration exposes it as <code>yaudio/runtime/max_real_instances</code> (default 32) and reports <code>virtual_instances</code> in <code>YAudioHelper</code> stats.</li></ul>
+<h2 id="030---2026-11-29">[0.3.0] - 2026-11-29<a class="anchor" href="#030---2026-11-29" aria-label="Link to this section">#</a></h2>
+<h3 id="added-2">Added<a class="anchor" href="#added-2" aria-label="Link to this section">#</a></h3>
+<ul><li>New effects, a stereo panner (width in degrees, -180 to 180, default 60), with authoring options across the editor and the Godot, Unity, GameMaker and Unreal integrations.</li><li>Audio tables: key-to-sample instruments. Games queue keys with <code>addAudioTableKey</code>, and the editor auditions an event with its own key queue.</li><li>Parameter velocity, which moves a parameter over time.</li></ul>
+<h3 id="fixed">Fixed<a class="anchor" href="#fixed" aria-label="Link to this section">#</a></h3>
+<ul><li>Audio table startup keys are loaded before action-sheet clips start and travel inside the Play command, so none are skipped or lost.</li><li>Adding an audio table key to a playing instance reports an error when its 32-key queue is full.</li><li>Parameter velocity no longer changes gate timing with the render block size.</li><li>Audition recovery remaps snapshot effect targets and bus automation when it drops a bus or send.</li><li>A failed audio table parse no longer leaves tables and keys inconsistent.</li><li>Platform exports strip snapshot effect overrides per bus and effect ID.</li></ul>
+<h2 id="020">[0.2.0]<a class="anchor" href="#020" aria-label="Link to this section">#</a></h2>
+<h3 id="added-3">Added<a class="anchor" href="#added-3" aria-label="Link to this section">#</a></h3>
+<ul><li>Initial public release.</li><li>Desktop editor for multitrack sound events with variations, parameter-driven behavior, auditioning, and per-platform compressed banks.</li><li>C++ runtime that plays built banks in games and other hosts, including snapshots.</li><li>Godot integration as a GDExtension and as an engine module.</li><li>Example project generator and headless playback tests and benchmarks.</li></ul>
+</main>
+<footer class="wrap">
+  <p><a href="#">Back to top</a></p>
+</footer>
+</body>
+</html>
