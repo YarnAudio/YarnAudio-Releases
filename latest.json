@@ -1,0 +1,11 @@
+{
+  "stable": null,
+  "rc": null,
+  "nightly": {
+    "tag": "nightly",
+    "version": "nightly",
+    "date": "2026-12-20",
+    "url": "https://github.com/YarnAudio/YarnAudio-Releases/releases/tag/nightly",
+    "commit": "0876c31eda5edbff142a6feee15595a2db593c37"
+  }
+}
